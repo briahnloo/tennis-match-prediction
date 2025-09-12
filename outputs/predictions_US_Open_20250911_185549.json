@@ -1,0 +1,144 @@
+{
+    "tournament": "US Open",
+    "round": "first_round",
+    "predictions": [
+        {
+            "match_number": 1,
+            "player1": "Ben Shelton",
+            "player2": "Pablo Carre\u00f1o Busta",
+            "predicted_winner": "Ben Shelton",
+            "confidence": 0.9508160963238665,
+            "probability_1": 95.08160963238666,
+            "probability_2": 4.918390367613346,
+            "key_factors": [
+                "ELO difference: 220",
+                "Surface ELO diff: 207",
+                "Ranking difference: 3.13"
+            ]
+        },
+        {
+            "match_number": 2,
+            "player1": "Mattia Bellucci",
+            "player2": "Carlos Alcaraz",
+            "predicted_winner": "Carlos Alcaraz",
+            "confidence": 0.9801958316808004,
+            "probability_1": 1.9804168319199753,
+            "probability_2": 98.01958316808003,
+            "key_factors": [
+                "ELO difference: -441",
+                "Surface ELO diff: -372",
+                "Ranking difference: -3.24"
+            ]
+        },
+        {
+            "match_number": 3,
+            "player1": "Jan-Lennard Struff",
+            "player2": "Holger Rune",
+            "predicted_winner": "Holger Rune",
+            "confidence": 0.9716119190557738,
+            "probability_1": 2.838808094422617,
+            "probability_2": 97.16119190557738,
+            "key_factors": [
+                "ELO difference: -294",
+                "Surface ELO diff: -261",
+                "Ranking difference: -3.58"
+            ]
+        },
+        {
+            "match_number": 4,
+            "player1": "Jordan Thompson",
+            "player2": "Adrian Mannarino",
+            "predicted_winner": "Jordan Thompson",
+            "confidence": 0.8447001985448934,
+            "probability_1": 84.47001985448934,
+            "probability_2": 15.529980145510658,
+            "key_factors": [
+                "ELO difference: 187",
+                "Surface ELO diff: 145",
+                "Ranking difference: 0.64"
+            ]
+        },
+        {
+            "match_number": 5,
+            "player1": "Luciano Darderi",
+            "player2": "Eliot Spizzirri",
+            "predicted_winner": "Luciano Darderi",
+            "confidence": 0.8095734400803852,
+            "probability_1": 80.95734400803852,
+            "probability_2": 19.04265599196149,
+            "key_factors": [
+                "ELO difference: 10",
+                "Surface ELO diff: -95",
+                "Ranking difference: 2.05"
+            ]
+        },
+        {
+            "match_number": 6,
+            "player1": "Frances Tiafoe",
+            "player2": "Martin Damm Jr.",
+            "predicted_winner": "Frances Tiafoe",
+            "confidence": 0.9621689593165557,
+            "probability_1": 96.21689593165557,
+            "probability_2": 3.783104068344423,
+            "key_factors": [
+                "ELO difference: 195",
+                "Surface ELO diff: 173",
+                "Ranking difference: 3.33"
+            ]
+        },
+        {
+            "match_number": 7,
+            "player1": "Jakub Men\u0161\u00edk",
+            "player2": "Ugo Blanchet",
+            "predicted_winner": "Ugo Blanchet",
+            "confidence": 0.7426744359963581,
+            "probability_1": 25.73255640036419,
+            "probability_2": 74.26744359963581,
+            "key_factors": [
+                "ELO difference: 9",
+                "Surface ELO diff: 18",
+                "Ranking difference: -1.13"
+            ]
+        },
+        {
+            "match_number": 9,
+            "player1": "Cameron Norrie",
+            "player2": "Francisco Comesa\u00f1a",
+            "predicted_winner": "Cameron Norrie",
+            "confidence": 0.9166406635239988,
+            "probability_1": 91.66406635239987,
+            "probability_2": 8.335933647600125,
+            "key_factors": [
+                "ELO difference: 113",
+                "Surface ELO diff: 115",
+                "Ranking difference: 2.16"
+            ]
+        },
+        {
+            "match_number": 10,
+            "player1": "Lloyd Harris",
+            "player2": "Taylor Fritz",
+            "predicted_winner": "Taylor Fritz",
+            "confidence": 0.9814791511179731,
+            "probability_1": 1.852084888202675,
+            "probability_2": 98.14791511179732,
+            "key_factors": [
+                "ELO difference: -407",
+                "Surface ELO diff: -331",
+                "Ranking difference: -3.17"
+            ]
+        }
+    ],
+    "skipped_matches": [
+        {
+            "match": "Arthur Rinderknech vs Alejandro Davidovich Fokina",
+            "reason": "Low confidence (51.6%)",
+            "confidence": 0.5157130223999141
+        }
+    ],
+    "summary": {
+        "total_matches": 10,
+        "predictions_made": 9,
+        "matches_skipped": 1
+    }
+}

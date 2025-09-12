@@ -1,0 +1,26 @@
+{
+    "tournament": "US Open",
+    "round": "first_round",
+    "predictions": [
+        {
+            "match_number": 1,
+            "player1": "Roberto Bautista Agut",
+            "player2": "Johannus Fearnley",
+            "predicted_winner": "Roberto Bautista Agut",
+            "confidence": 0.8958260721635061,
+            "probability_1": 89.58260721635061,
+            "probability_2": 10.417392783649394,
+            "key_factors": [
+                "ELO difference: 152",
+                "Surface ELO diff: 97",
+                "Ranking difference: 2.35"
+            ]
+        }
+    ],
+    "skipped_matches": [],
+    "summary": {
+        "total_matches": 1,
+        "predictions_made": 1,
+        "matches_skipped": 0
+    }
+}

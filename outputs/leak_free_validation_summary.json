@@ -1,0 +1,17 @@
+{
+    "validation_date": "2025-09-11T18:48:44.909506",
+    "overall_status": "VALIDATED",
+    "checks_passed": 5,
+    "checks_warned": 0,
+    "model_performance": {
+        "roc_auc": 0.7734161415363106,
+        "accuracy": 0.6976632136834497,
+        "overfitting_gap": 0.008489823177959432
+    },
+    "data_quality": {
+        "features": 9,
+        "leakage_protections": 4,
+        "removed_features": 7
+    },
+    "recommendation": "USE_LEAK_FREE_MODEL"
+}

@@ -1,0 +1,70 @@
+{
+    "model_type": "Leak-Free Model (GradientBoosting_LeakFree)",
+    "training_years": [
+        2015,
+        2016,
+        2017,
+        2018,
+        2019,
+        2020,
+        2021,
+        2022,
+        2023,
+        2024
+    ],
+    "training_date": "2025-09-11T17:42:20.712754",
+    "total_features": 9,
+    "feature_names": [
+        "elo_diff",
+        "surface_elo_diff",
+        "rank_diff",
+        "age_diff",
+        "is_clay",
+        "is_grass",
+        "is_grand_slam",
+        "height_diff",
+        "is_lefty_vs_righty"
+    ],
+    "best_model": "GradientBoosting_LeakFree",
+    "model_performance": {
+        "val_auc": 0.7734161415363106,
+        "val_accuracy": 0.6976632136834497,
+        "val_log_loss": 0.5687838719667904,
+        "cv_mean": 0.78190596471427,
+        "overfitting_gap": 0.008489823177959432,
+        "overfitting_detected": "False"
+    },
+    "all_model_scores": {
+        "GradientBoosting_LeakFree": {
+            "val_auc": 0.7734161415363106,
+            "val_accuracy": 0.6976632136834497,
+            "val_log_loss": 0.5687838719667904,
+            "cv_mean": 0.78190596471427,
+            "overfitting_gap": 0.008489823177959432,
+            "overfitting_detected": "False"
+        },
+        "LogisticRegression_LeakFree": {
+            "val_auc": 0.7732886590704635,
+            "val_accuracy": 0.7012768007708986,
+            "val_log_loss": 0.5690075851648589,
+            "cv_mean": 0.782184530163612,
+            "overfitting_gap": 0.008895871093148489,
+            "overfitting_detected": "False"
+        }
+    },
+    "data_leakage_protection": {
+        "temporal_elo_calculation": true,
+        "strict_temporal_split": true,
+        "removed_future_info_features": true,
+        "multicollinearity_addressed": true
+    },
+    "removed_features": [
+        "ace_rate_diff",
+        "df_rate_diff",
+        "surface_hard",
+        "surface_carpet",
+        "is_masters",
+        "is_atp500",
+        "is_best_of_5"
+    ]
+}

@@ -1,0 +1,88 @@
+{
+    "Australian Open 2025": [
+        {
+            "player_a": "Novak Djokovic",
+            "player_b": "Carlos Alcaraz",
+            "predicted_winner": "Novak Djokovic",
+            "confidence": 0.524002882690758,
+            "probability_a_wins": 0.524002882690758,
+            "probability_b_wins": 0.475997117309242,
+            "key_factors": [
+                "Recent form difference: 0.25"
+            ]
+        },
+        {
+            "player_a": "Jannik Sinner",
+            "player_b": "Daniil Medvedev",
+            "predicted_winner": "Jannik Sinner",
+            "confidence": 0.80873845208881,
+            "probability_a_wins": 0.80873845208881,
+            "probability_b_wins": 0.19126154791119,
+            "key_factors": [
+                "Elo difference: 291",
+                "Surface specialization: 216",
+                "Recent form difference: 0.65"
+            ]
+        },
+        {
+            "player_a": "Alexander Zverev",
+            "player_b": "Taylor Fritz",
+            "predicted_winner": "Alexander Zverev",
+            "confidence": 0.5397474781684315,
+            "probability_a_wins": 0.5397474781684315,
+            "probability_b_wins": 0.4602525218315685,
+            "key_factors": []
+        },
+        {
+            "player_a": "Carlos Alcaraz",
+            "player_b": "Stefanos Tsitsipas",
+            "predicted_winner": "Carlos Alcaraz",
+            "confidence": 0.8044791182374385,
+            "probability_a_wins": 0.8044791182374385,
+            "probability_b_wins": 0.19552088176256155,
+            "key_factors": [
+                "Elo difference: 188",
+                "Surface specialization: 153"
+            ]
+        }
+    ],
+    "Indian Wells 2025": [
+        {
+            "player_a": "Jannik Sinner",
+            "player_b": "Carlos Alcaraz",
+            "predicted_winner": "Jannik Sinner",
+            "confidence": 0.7005793266301445,
+            "probability_a_wins": 0.7005793266301445,
+            "probability_b_wins": 0.29942067336985545,
+            "key_factors": [
+                "Elo difference: 179",
+                "Surface specialization: 186",
+                "Recent form difference: 0.50"
+            ]
+        },
+        {
+            "player_a": "Daniil Medvedev",
+            "player_b": "Alexander Zverev",
+            "predicted_winner": "Alexander Zverev",
+            "confidence": 0.527971984309988,
+            "probability_a_wins": 0.47202801569001196,
+            "probability_b_wins": 0.527971984309988,
+            "key_factors": [
+                "Recent form difference: -0.50"
+            ]
+        },
+        {
+            "player_a": "Casper Ruud",
+            "player_b": "Taylor Fritz",
+            "predicted_winner": "Taylor Fritz",
+            "confidence": 0.7081011760497022,
+            "probability_a_wins": 0.2918988239502978,
+            "probability_b_wins": 0.7081011760497022,
+            "key_factors": [
+                "Elo difference: -197",
+                "Surface specialization: -155",
+                "Recent form difference: -0.35"
+            ]
+        }
+    ]
+}

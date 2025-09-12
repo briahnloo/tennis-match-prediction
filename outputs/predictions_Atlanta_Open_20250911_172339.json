@@ -1,0 +1,26 @@
+{
+    "tournament": "Atlanta Open",
+    "round": "first_round",
+    "predictions": [
+        {
+            "match_number": 1,
+            "player1": "Stefanos Tsitsipas",
+            "player2": "Carlos Alcaraz",
+            "predicted_winner": "Carlos Alcaraz",
+            "confidence": 0.8547494895893416,
+            "probability_1": 14.525051041065836,
+            "probability_2": 85.47494895893416,
+            "key_factors": [
+                "ELO difference: -191",
+                "Surface ELO diff: -197",
+                "Ranking difference: -1.10"
+            ]
+        }
+    ],
+    "skipped_matches": [],
+    "summary": {
+        "total_matches": 1,
+        "predictions_made": 1,
+        "matches_skipped": 0
+    }
+}

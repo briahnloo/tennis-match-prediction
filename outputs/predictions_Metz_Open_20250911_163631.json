@@ -1,0 +1,100 @@
+{
+    "tournament": "Metz Open",
+    "round": "first_round",
+    "predictions": [
+        {
+            "match_number": 1,
+            "player1": "Jannik Sinner",
+            "player2": "Christopher O'Connell",
+            "predicted_winner": "Jannik Sinner",
+            "confidence": 0.9184805215098902,
+            "probability_1": 91.84805215098902,
+            "probability_2": 8.151947849010977,
+            "key_factors": [
+                "Elo difference: 601",
+                "Ranking difference: 499",
+                "Surface specialization: 473",
+                "Recent form difference: 0.50"
+            ]
+        },
+        {
+            "match_number": 2,
+            "player1": "Novak Djokovic",
+            "player2": "Nishesh Basavareddy",
+            "predicted_winner": "Novak Djokovic",
+            "confidence": 0.860365250364515,
+            "probability_1": 86.03652503645151,
+            "probability_2": 13.963474963548494,
+            "key_factors": [
+                "Elo difference: 478",
+                "Ranking difference: 134",
+                "Surface specialization: 344",
+                "Recent form difference: 0.40"
+            ]
+        },
+        {
+            "match_number": 3,
+            "player1": "Carlos Alcaraz",
+            "player2": "Aleksandar Vukic",
+            "predicted_winner": "Carlos Alcaraz",
+            "confidence": 0.8625483042643057,
+            "probability_1": 86.25483042643057,
+            "probability_2": 13.745169573569427,
+            "key_factors": [
+                "Elo difference: 347",
+                "Ranking difference: 82",
+                "Surface specialization: 294",
+                "Recent form difference: -0.25"
+            ]
+        },
+        {
+            "match_number": 4,
+            "player1": "Taylor Fritz",
+            "player2": "Jenson Brooksby",
+            "predicted_winner": "Taylor Fritz",
+            "confidence": 0.7996036101188646,
+            "probability_1": 79.96036101188646,
+            "probability_2": 20.039638988113538,
+            "key_factors": [
+                "Elo difference: 284",
+                "Ranking difference: 35",
+                "Surface specialization: 176"
+            ]
+        },
+        {
+            "match_number": 5,
+            "player1": "Daniil Medvedev",
+            "player2": "Kasidit Samrej",
+            "predicted_winner": "Daniil Medvedev",
+            "confidence": 0.8829931041241942,
+            "probability_1": 88.29931041241942,
+            "probability_2": 11.700689587580582,
+            "key_factors": [
+                "Elo difference: 313",
+                "Ranking difference: 601",
+                "Surface specialization: 238"
+            ]
+        },
+        {
+            "match_number": 6,
+            "player1": "Alexander Zverev",
+            "player2": "Lucas Pouille",
+            "predicted_winner": "Alexander Zverev",
+            "confidence": 0.8894791474695348,
+            "probability_1": 88.94791474695349,
+            "probability_2": 11.052085253046517,
+            "key_factors": [
+                "Elo difference: 393",
+                "Ranking difference: 210",
+                "Surface specialization: 281",
+                "Recent form difference: 0.25"
+            ]
+        }
+    ],
+    "skipped_matches": [],
+    "summary": {
+        "total_matches": 6,
+        "predictions_made": 6,
+        "matches_skipped": 0
+    }
+}

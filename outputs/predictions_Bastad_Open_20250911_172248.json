@@ -1,0 +1,17 @@
+{
+    "tournament": "Bastad Open",
+    "round": "first_round",
+    "predictions": [],
+    "skipped_matches": [
+        {
+            "match": "Diego Schwartzman vs Novak Djokovic",
+            "reason": "Prediction error: 'predicted_winner'",
+            "confidence": 0
+        }
+    ],
+    "summary": {
+        "total_matches": 1,
+        "predictions_made": 0,
+        "matches_skipped": 1
+    }
+}
