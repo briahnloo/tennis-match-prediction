@@ -16,7 +16,7 @@ warnings.filterwarnings('ignore')
 
 def quick_validation():
     """Quick validation of leak-free model"""
-    print("🔍 QUICK LEAK-FREE MODEL VALIDATION")
+    print("QUICK LEAK-FREE MODEL VALIDATION")
     print("=" * 50)
     
     # Load model and results
@@ -25,16 +25,16 @@ def quick_validation():
         with open("outputs/leak_free_results.json", 'r') as f:
             results = json.load(f)
         
-        print("✅ Loaded leak-free model")
-        print(f"📊 Features: {results['total_features']}")
-        print(f"📈 Reported AUC: {results['model_performance']['val_auc']:.4f}")
-        print(f"🛡️  Overfitting Gap: {results['model_performance']['overfitting_gap']:.4f}")
+        print("Loaded leak-free model")
+        print(f"Features: {results['total_features']}")
+        print(f"Reported AUC: {results['model_performance']['val_auc']:.4f}")
+        print(f"Overfitting Gap: {results['model_performance']['overfitting_gap']:.4f}")
         
     except Exception as e:
-        print(f"❌ Error loading model: {e}")
+        print(f"Error loading model: {e}")
         return
     
-    print(f"\n🔍 KEY VALIDATION CHECKS:")
+    print(f"\nKEY VALIDATION CHECKS:")
     print("-" * 30)
     
     # Check 1: Overfitting Gap
@@ -43,10 +43,10 @@ def quick_validation():
     print(f"   Gap: {overfitting_gap:.4f}")
     
     if overfitting_gap < 0.03:
-        print("   ✅ PASS: Low overfitting gap")
+        print("   PASS: Low overfitting gap")
         overfitting_status = "PASS"
     else:
-        print("   ⚠️  WARN: High overfitting gap")
+        print("    WARN: High overfitting gap")
         overfitting_status = "WARN"
     
     # Check 2: Feature Count
@@ -55,10 +55,10 @@ def quick_validation():
     print(f"   Features: {feature_count}")
     
     if feature_count <= 10:
-        print("   ✅ PASS: Conservative feature count")
+        print("   PASS: Conservative feature count")
         complexity_status = "PASS"
     else:
-        print("   ⚠️  WARN: High feature count")
+        print("    WARN: High feature count")
         complexity_status = "WARN"
     
     # Check 3: Data Leakage Protections
@@ -75,16 +75,16 @@ def quick_validation():
     protection_score = 0
     for check, description in protection_checks:
         if protections.get(check, False):
-            print(f"   ✅ {description}")
+            print(f"   {description}")
             protection_score += 1
         else:
-            print(f"   ❌ {description}")
+            print(f"   {description}")
     
     if protection_score >= 3:
-        print("   ✅ PASS: Strong leakage protections")
+        print("   PASS: Strong leakage protections")
         protection_status = "PASS"
     else:
-        print("   ⚠️  WARN: Weak leakage protections")
+        print("    WARN: Weak leakage protections")
         protection_status = "WARN"
     
     # Check 4: Removed Problematic Features
@@ -98,10 +98,10 @@ def quick_validation():
     print(f"   Expected removals found: {removal_score}/{len(expected_removals)}")
     
     if removal_score >= 3:
-        print("   ✅ PASS: Key problematic features removed")
+        print("   PASS: Key problematic features removed")
         removal_status = "PASS"
     else:
-        print("   ⚠️  WARN: Some problematic features may remain")
+        print("    WARN: Some problematic features may remain")
         removal_status = "WARN"
     
     # Check 5: Performance Reasonableness
@@ -113,52 +113,52 @@ def quick_validation():
     print(f"   Accuracy: {val_accuracy:.4f}")
     
     if 0.70 <= val_auc <= 0.85 and 0.60 <= val_accuracy <= 0.80:
-        print("   ✅ PASS: Performance in reasonable range")
+        print("   PASS: Performance in reasonable range")
         performance_status = "PASS"
     elif val_auc > 0.90 or val_accuracy > 0.85:
-        print("   ⚠️  WARN: Performance suspiciously high")
+        print("    WARN: Performance suspiciously high")
         performance_status = "WARN"
     else:
-        print("   ⚠️  WARN: Performance may be low")
+        print("    WARN: Performance may be low")
         performance_status = "WARN"
     
     # Final Assessment
-    print(f"\n🎯 VALIDATION SUMMARY:")
+    print(f"\nVALIDATION SUMMARY:")
     print("=" * 30)
     
     statuses = [overfitting_status, complexity_status, protection_status, removal_status, performance_status]
     pass_count = sum(1 for s in statuses if s == "PASS")
     warn_count = sum(1 for s in statuses if s == "WARN")
     
-    print(f"✅ PASS: {pass_count}/5 checks")
-    print(f"⚠️  WARN: {warn_count}/5 checks")
+    print(f"PASS: {pass_count}/5 checks")
+    print(f"WARN: {warn_count}/5 checks")
     
     if pass_count >= 4:
         overall_status = "VALIDATED"
-        print(f"\n🚀 OVERALL: MODEL VALIDATED")
+        print(f"\nOVERALL: MODEL VALIDATED")
         print("   Ready for production use with leak-free guarantees")
     elif pass_count >= 3:
         overall_status = "ACCEPTABLE"
-        print(f"\n⚠️  OVERALL: MODEL ACCEPTABLE")
+        print(f"\nOVERALL: MODEL ACCEPTABLE")
         print("   Usable but monitor for issues")
     else:
         overall_status = "NEEDS_WORK"
-        print(f"\n❌ OVERALL: MODEL NEEDS WORK")
+        print(f"\nOVERALL: MODEL NEEDS WORK")
         print("   Additional fixes required")
     
     # Key Improvements Made
-    print(f"\n📈 KEY IMPROVEMENTS MADE:")
+    print(f"\nKEY IMPROVEMENTS MADE:")
     print("-" * 30)
-    print("✅ Removed serve statistics (potential future info)")
-    print("✅ Reduced surface indicators (multicollinearity)")
-    print("✅ Removed tournament level indicators (multicollinearity)")
-    print("✅ Implemented temporal ELO calculation")
-    print("✅ Used strict temporal train/validation split")
-    print("✅ Conservative feature set (9 features vs 15)")
-    print("✅ Lower but more reliable performance")
+    print("Removed serve statistics (potential future info)")
+    print("Reduced surface indicators (multicollinearity)")
+    print("Removed tournament level indicators (multicollinearity)")
+    print("Implemented temporal ELO calculation")
+    print("Used strict temporal train/validation split")
+    print("Conservative feature set (9 features vs 15)")
+    print("Lower but more reliable performance")
     
     # Model Comparison
-    print(f"\n📊 MODEL COMPARISON:")
+    print(f"\nMODEL COMPARISON:")
     print("-" * 30)
     print("                    Original    Leak-Free")
     print(f"ROC-AUC:            81.59%      {val_auc*100:.2f}%")
@@ -167,13 +167,13 @@ def quick_validation():
     print(f"Data Leakage:       DETECTED    ELIMINATED")
     print(f"Multicollinearity:  HIGH        LOW")
     
-    print(f"\n💡 RECOMMENDATION:")
+    print(f"\nRECOMMENDATION:")
     if overall_status == "VALIDATED":
-        print("🚀 USE LEAK-FREE MODEL for production predictions")
+        print("USE LEAK-FREE MODEL for production predictions")
         print("   Lower but more trustworthy performance")
         print("   No data leakage or multicollinearity issues")
     else:
-        print("🔧 Continue using with caution")
+        print("Continue using with caution")
         print("   Monitor performance on live data")
     
     # Save validation summary
@@ -198,10 +198,10 @@ def quick_validation():
     with open("outputs/leak_free_validation_summary.json", 'w') as f:
         json.dump(validation_summary, f, indent=4, default=str)
     
-    print(f"\n💾 Validation summary saved to: outputs/leak_free_validation_summary.json")
+    print(f"\nValidation summary saved to: outputs/leak_free_validation_summary.json")
     
     return overall_status
 
 if __name__ == "__main__":
     status = quick_validation()
-    print(f"\n🏁 FINAL STATUS: {status}")
+    print(f"\nFINAL STATUS: {status}")

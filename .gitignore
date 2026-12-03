@@ -99,3 +99,8 @@ Thumbs.db
 # Temporary files
 *.tmp
 *.temp
+
+# Match data is downloaded by scripts/download_data.sh, not committed
+tennis_atp/
+outputs/predictions_*.json
+outputs/tournament_predictions*.json

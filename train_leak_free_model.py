@@ -46,9 +46,9 @@ def load_all_available_data(verbose=True):
                 all_matches.append(df)
                 loaded_years.append(year)
                 if verbose:
-                    print(f"  ✅ Loaded {len(df)} matches")
+                    print(f"  Loaded {len(df)} matches")
             except Exception as e:
-                print(f"  ❌ Error loading {year}: {e}")
+                print(f"  Error loading {year}: {e}")
     
     if not all_matches:
         raise FileNotFoundError("No match data found")
@@ -58,15 +58,15 @@ def load_all_available_data(verbose=True):
     matches_df = matches_df.sort_values('tourney_date').reset_index(drop=True)
     
     if verbose:
-        print(f"📊 Total matches loaded: {len(matches_df)}")
-        print(f"📅 Years loaded: {loaded_years}")
-        print(f"🗓️ Date range: {matches_df['tourney_date'].min().date()} to {matches_df['tourney_date'].max().date()}")
+        print(f"Total matches loaded: {len(matches_df)}")
+        print(f"Years loaded: {loaded_years}")
+        print(f"Date range: {matches_df['tourney_date'].min().date()} to {matches_df['tourney_date'].max().date()}")
     
     return matches_df, loaded_years
 
 def calculate_elo_ratings_temporal(matches_df, k_factor=32):
     """Calculate ELO ratings with strict temporal ordering"""
-    print("🔢 Calculating ELO ratings with temporal constraints...")
+    print("Calculating ELO ratings with temporal constraints...")
     
     # Sort strictly by date to prevent any future information leakage
     matches_df = matches_df.sort_values('tourney_date').reset_index(drop=True)
@@ -133,12 +133,12 @@ def calculate_elo_ratings_temporal(matches_df, k_factor=32):
             surface_elo[surface][winner_id] += k_factor * (1 - surf_expected_winner)
             surface_elo[surface][loser_id] += k_factor * (0 - surf_expected_loser)
     
-    print(f"  ✅ Calculated temporal ELO for {len(elo_ratings)} players")
+    print(f"  Calculated temporal ELO for {len(elo_ratings)} players")
     return elo_history
 
 def create_leak_free_features(matches_df, elo_history):
     """Create features that cannot contain future information"""
-    print("🔧 Creating leak-free features...")
+    print("Creating leak-free features...")
     
     features = []
     labels = []
@@ -222,14 +222,14 @@ def create_leak_free_features(matches_df, elo_history):
     feature_df = pd.DataFrame(features)
     labels = np.array(labels)
     
-    print(f"  ✅ Created {len(feature_df)} leak-free feature vectors with {len(feature_df.columns)} features")
-    print(f"  📊 Feature columns: {list(feature_df.columns)}")
+    print(f"  Created {len(feature_df)} leak-free feature vectors with {len(feature_df.columns)} features")
+    print(f"  Feature columns: {list(feature_df.columns)}")
     
     return feature_df, labels
 
 def strict_temporal_validation(X, y, n_splits=5):
     """Perform strict temporal cross-validation with gaps"""
-    print("🔍 Performing strict temporal cross-validation...")
+    print("Performing strict temporal cross-validation...")
     
     # Add time gaps between train and validation to prevent leakage
     tscv = TimeSeriesSplit(n_splits=n_splits, gap=1000)  # Gap of 1000 samples
@@ -258,13 +258,13 @@ def strict_temporal_validation(X, y, n_splits=5):
     mean_cv_score = np.mean(cv_scores)
     std_cv_score = np.std(cv_scores)
     
-    print(f"  📊 CV Mean: {mean_cv_score:.4f} ± {std_cv_score:.4f}")
+    print(f"  CV Mean: {mean_cv_score:.4f} ± {std_cv_score:.4f}")
     
     return mean_cv_score, std_cv_score, cv_scores
 
 def train_leak_free_models(X, y):
     """Train models with strict overfitting protection"""
-    print("🚀 Training leak-free models...")
+    print("Training leak-free models...")
     
     models = {
         'GradientBoosting_LeakFree': GradientBoostingClassifier(
@@ -290,11 +290,11 @@ def train_leak_free_models(X, y):
     X_train, X_val = X.iloc[:split_idx], X.iloc[split_idx:]
     y_train, y_val = y[:split_idx], y[split_idx:]
     
-    print(f"  📊 Training set: {len(X_train)} samples (early data)")
-    print(f"  📊 Validation set: {len(X_val)} samples (later data)")
+    print(f"  Training set: {len(X_train)} samples (early data)")
+    print(f"  Validation set: {len(X_val)} samples (later data)")
     
     for name, model in models.items():
-        print(f"\n  🔧 Training {name}...")
+        print(f"\n  Training {name}...")
         
         try:
             model.fit(X_train, y_train)
@@ -324,48 +324,48 @@ def train_leak_free_models(X, y):
             
             trained_models[name] = model
             
-            print(f"    ✅ Validation AUC: {val_auc:.4f}")
-            print(f"    📊 CV Mean: {cv_mean:.4f}")
-            print(f"    ⚠️  Overfitting Gap: {overfitting_gap:.4f}")
-            print(f"    🛡️  Overfitting: {'❌ YES' if overfitting_detected else '✅ NO'}")
+            print(f"    Validation AUC: {val_auc:.4f}")
+            print(f"    CV Mean: {cv_mean:.4f}")
+            print(f"     Overfitting Gap: {overfitting_gap:.4f}")
+            print(f"     Overfitting: {'YES' if overfitting_detected else 'NO'}")
             
         except Exception as e:
-            print(f"    ❌ Error training {name}: {e}")
+            print(f"    Error training {name}: {e}")
     
     return trained_models, model_scores
 
 def select_best_leak_free_model(model_scores):
     """Select best model prioritizing no overfitting"""
-    print("\n🏆 Selecting best leak-free model...")
+    print("\nSelecting best leak-free model...")
     
     # Filter out overfitted models
     valid_models = {name: scores for name, scores in model_scores.items() 
                    if not scores['overfitting_detected']}
     
     if not valid_models:
-        print("  ⚠️  All models show overfitting - selecting least overfitted")
+        print("   All models show overfitting - selecting least overfitted")
         valid_models = model_scores
     
     # Select model with highest validation AUC among non-overfitted models
     best_model_name = max(valid_models.keys(), key=lambda x: valid_models[x]['val_auc'])
     best_scores = valid_models[best_model_name]
     
-    print(f"  🥇 Best model: {best_model_name}")
-    print(f"  📊 Validation AUC: {best_scores['val_auc']:.4f}")
-    print(f"  🎯 Accuracy: {best_scores['val_accuracy']:.4f}")
-    print(f"  🛡️  Overfitting: {'❌ YES' if best_scores['overfitting_detected'] else '✅ NO'}")
-    print(f"  📉 Overfitting Gap: {best_scores['overfitting_gap']:.4f}")
+    print(f"  Best model: {best_model_name}")
+    print(f"  Validation AUC: {best_scores['val_auc']:.4f}")
+    print(f"  Accuracy: {best_scores['val_accuracy']:.4f}")
+    print(f"   Overfitting: {'YES' if best_scores['overfitting_detected'] else 'NO'}")
+    print(f"  Overfitting Gap: {best_scores['overfitting_gap']:.4f}")
     
     return best_model_name, best_scores
 
 def save_leak_free_model(best_model, model_name, model_scores, feature_names, loaded_years):
     """Save the leak-free model and results"""
-    print("\n💾 Saving leak-free model and results...")
+    print("\nSaving leak-free model and results...")
     
     # Save model
     model_path = os.path.join(MODEL_DIR, "leak_free_model.pkl")
     joblib.dump(best_model, model_path)
-    print(f"  ✅ Model saved: {model_path}")
+    print(f"  Model saved: {model_path}")
     
     # Save results
     results = {
@@ -393,7 +393,7 @@ def save_leak_free_model(best_model, model_name, model_scores, feature_names, lo
     results_path = os.path.join(OUTPUT_DIR, "leak_free_results.json")
     with open(results_path, 'w') as f:
         json.dump(results, f, indent=4, default=str)
-    print(f"  ✅ Results saved: {results_path}")
+    print(f"  Results saved: {results_path}")
     
     # Feature importance
     if hasattr(best_model, 'feature_importances_'):
@@ -404,18 +404,18 @@ def save_leak_free_model(best_model, model_name, model_scores, feature_names, lo
         
         importance_path = os.path.join(OUTPUT_DIR, "leak_free_feature_importance.csv")
         feature_importance.to_csv(importance_path, index=False)
-        print(f"  ✅ Feature importance saved: {importance_path}")
+        print(f"  Feature importance saved: {importance_path}")
         
-        print("\n🔍 Feature Importance (Leak-Free Model):")
+        print("\nFeature Importance (Leak-Free Model):")
         for _, row in feature_importance.iterrows():
             print(f"  {row['feature']}: {row['importance']:.4f}")
 
 def main():
     """Main training process for leak-free model"""
-    print("🎾 LEAK-FREE MODEL TRAINING")
+    print("LEAK-FREE MODEL TRAINING")
     print("=" * 50)
-    print(f"🛡️  Goal: Create model with zero data leakage")
-    print(f"🔧 Fixes: Temporal ELO, removed correlations, strict validation")
+    print(f"Goal: Create model with zero data leakage")
+    print(f"Fixes: Temporal ELO, removed correlations, strict validation")
     
     # Load data
     matches_df, loaded_years = load_all_available_data()
@@ -439,18 +439,18 @@ def main():
     # Save everything
     save_leak_free_model(best_model, best_model_name, model_scores, X.columns, loaded_years)
     
-    print(f"\n🎯 LEAK-FREE TRAINING COMPLETE!")
-    print(f"📊 Final Performance:")
+    print(f"\nLEAK-FREE TRAINING COMPLETE!")
+    print(f"Final Performance:")
     print(f"  • Model: {best_model_name}")
     print(f"  • ROC-AUC: {best_scores['val_auc']:.4f}")
     print(f"  • Accuracy: {best_scores['val_accuracy']:.4f}")
     print(f"  • Overfitting Gap: {best_scores['overfitting_gap']:.4f}")
-    print(f"  • Data Leakage: ✅ ELIMINATED")
-    print(f"  • Multicollinearity: ✅ ADDRESSED")
+    print(f"  • Data Leakage: ELIMINATED")
+    print(f"  • Multicollinearity: ADDRESSED")
     print(f"  • Training Data: {min(loaded_years)}-{max(loaded_years)}")
     
-    print(f"\n🚀 Leak-free model ready for production!")
-    print(f"💾 Model saved as: models/leak_free_model.pkl")
+    print(f"\nLeak-free model ready for production!")
+    print(f"Model saved as: models/leak_free_model.pkl")
 
 if __name__ == "__main__":
     main()

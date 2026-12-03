@@ -448,7 +448,7 @@ class TournamentScraper:
     
     def create_sample_draw(self, tournament_name):
         """Create sample draw for testing purposes"""
-        print(f"🎾 Creating sample first round draw for {tournament_name}...")
+        print(f"Creating sample first round draw for {tournament_name}...")
         
         # Sample matches for testing
         sample_matches = [
@@ -474,13 +474,13 @@ class TournamentScraper:
     
     def scrape_flashscore_draw(self, tournament_name):
         """Get tournament draw - allows user input for real matches"""
-        print(f"🔍 Getting draw for {tournament_name}...")
+        print(f"Getting draw for {tournament_name}...")
         
         if tournament_name not in self.major_tournaments:
-            print(f"❌ Tournament '{tournament_name}' not supported")
+            print(f"Tournament '{tournament_name}' not supported")
             return None
         
-        print("\n📋 TOURNAMENT DRAW OPTIONS:")
+        print("\nTOURNAMENT DRAW OPTIONS:")
         print("1. Enter matches manually (recommended)")
         print("2. Use sample data (for testing)")
         
@@ -496,12 +496,12 @@ class TournamentScraper:
                     print("Please enter 1 or 2")
                     
             except KeyboardInterrupt:
-                print("\n❌ Operation cancelled")
+                print("\nOperation cancelled")
                 return None
     
     def scrape_atptour_draw(self, tournament_name):
         """Alternative: Scrape from ATP Tour official site"""
-        print(f"🔍 Searching for {tournament_name} on ATP Tour...")
+        print(f"Searching for {tournament_name} on ATP Tour...")
         
         # ATP Tour approach - more complex but official
         base_url = "https://www.atptour.com"
@@ -512,21 +512,21 @@ class TournamentScraper:
             response = self.session.get(search_url, timeout=10)
             
             if response.status_code == 200:
-                print("✅ Connected to ATP Tour")
+                print("Connected to ATP Tour")
                 # Parse tournament listings and find the specific tournament
                 # This would require more detailed parsing
                 
-                print("⚠️  ATP Tour scraping requires tournament-specific URLs")
-                print("📋 Using mock data for demonstration...")
+                print("ATP Tour scraping requires tournament-specific URLs")
+                print("Using mock data for demonstration...")
                 
                 mock_draw = self.create_mock_draw(tournament_name)
                 return mock_draw
             else:
-                print(f"❌ Failed to connect to ATP Tour: {response.status_code}")
+                print(f"Failed to connect to ATP Tour: {response.status_code}")
                 return None
                 
         except Exception as e:
-            print(f"❌ Error accessing ATP Tour: {e}")
+            print(f"Error accessing ATP Tour: {e}")
             return None
     
     def parse_match_list(self, match_text):
@@ -550,17 +550,17 @@ class TournamentScraper:
                         'player1': player1,
                         'player2': player2
                     })
-                    print(f"✅ Line {line_num}: {player1} vs {player2}")
+                    print(f"Line {line_num}: {player1} vs {player2}")
                 else:
-                    print(f"⚠️  Line {line_num}: Invalid format - '{line}'")
+                    print(f"Line {line_num}: Invalid format - '{line}'")
             else:
-                print(f"⚠️  Line {line_num}: No 'vs' found - '{line}'")
+                print(f"Line {line_num}: No 'vs' found - '{line}'")
         
         return matches
     
     def get_user_tournament_matches(self, tournament_name):
         """Let user input their own tournament matches"""
-        print(f"🎾 ENTER MATCHES FOR {tournament_name}")
+        print(f"ENTER MATCHES FOR {tournament_name}")
         print("=" * 50)
         
         tournament_info = self.major_tournaments[tournament_name]
@@ -568,7 +568,7 @@ class TournamentScraper:
         print(f"Tournament: {tournament_name}")
         print(f"Surface: {tournament_info['surface']} | Level: {tournament_info['level']} | Best of: {tournament_info['best_of']}")
         
-        print("\n📋 MATCH INPUT OPTIONS:")
+        print("\nMATCH INPUT OPTIONS:")
         print("1. Enter matches one by one")
         print("2. Paste a list of matches")
         
@@ -584,7 +584,7 @@ class TournamentScraper:
                     print("Please enter 1 or 2")
                     
             except KeyboardInterrupt:
-                print("\n❌ Operation cancelled")
+                print("\nOperation cancelled")
                 return None
     
     def _get_matches_individually(self, tournament_name, tournament_info):
@@ -608,7 +608,7 @@ class TournamentScraper:
                         continue
                 
                 if match_input.lower() == 'quit':
-                    print("❌ Tournament entry cancelled")
+                    print("Tournament entry cancelled")
                     return None
                 
                 # Parse match input
@@ -623,21 +623,21 @@ class TournamentScraper:
                             'player2': player2
                         })
                         match_number += 1
-                        print(f"✅ Added: {player1} vs {player2}")
+                        print(f"Added: {player1} vs {player2}")
                     else:
-                        print("❌ Invalid format. Use: Player A vs Player B")
+                        print("Invalid format. Use: Player A vs Player B")
                 else:
-                    print("❌ Invalid format. Use: Player A vs Player B (with ' vs ' between names)")
+                    print("Invalid format. Use: Player A vs Player B (with ' vs ' between names)")
                     
             except KeyboardInterrupt:
-                print("\n❌ Tournament entry cancelled")
+                print("\nTournament entry cancelled")
                 return None
         
         return self._finalize_matches(tournament_name, tournament_info, matches)
     
     def _get_matches_from_list(self, tournament_name, tournament_info):
         """Get matches from a pasted list"""
-        print("\n📝 PASTE YOUR MATCH LIST:")
+        print("\nPASTE YOUR MATCH LIST:")
         print("Format: One match per line - 'Player A vs Player B'")
         print("Example:")
         print("Alexander Zverev vs Alejandro Tabilo")
@@ -661,14 +661,14 @@ class TournamentScraper:
                     match_lines.append(line)
                     
             except KeyboardInterrupt:
-                print("\n❌ Tournament entry cancelled")
+                print("\nTournament entry cancelled")
                 return None
         
         if not match_lines:
-            print("❌ No matches entered")
+            print("No matches entered")
             return None
         
-        print(f"\n🔍 Parsing {len(match_lines)} lines...")
+        print(f"\nParsing {len(match_lines)} lines...")
         match_text = '\n'.join(match_lines)
         matches = self.parse_match_list(match_text)
         
@@ -677,11 +677,11 @@ class TournamentScraper:
     def _finalize_matches(self, tournament_name, tournament_info, matches):
         """Finalize and return tournament data with matches"""
         if not matches:
-            print("❌ No valid matches found")
+            print("No valid matches found")
             return None
         
-        print(f"\n✅ Tournament setup complete!")
-        print(f"📊 Total matches entered: {len(matches)}")
+        print(f"\nTournament setup complete!")
+        print(f"Total matches entered: {len(matches)}")
         
         return {
             'tournament': tournament_name,
@@ -718,28 +718,28 @@ class TournamentScraper:
     
     def list_supported_tournaments(self):
         """List all supported tournaments organized by level"""
-        print("🏆 SUPPORTED TOURNAMENTS:")
+        print("SUPPORTED TOURNAMENTS:")
         print("=" * 50)
         
-        print("\n🏆 GRAND SLAMS:")
+        print("\nGRAND SLAMS:")
         for name, info in self.major_tournaments.items():
             if info['level'] == 'G':
                 months = ', '.join([datetime(2024, m, 1).strftime('%B') for m in info['months']])
                 print(f"  • {name} ({info['surface']}, {months})")
         
-        print("\n🎾 MASTERS 1000:")
+        print("\nMASTERS 1000:")
         for name, info in self.major_tournaments.items():
             if info['level'] == 'M':
                 months = ', '.join([datetime(2024, m, 1).strftime('%B') for m in info['months']])
                 print(f"  • {name} ({info['surface']}, {months})")
         
-        print("\n🥈 ATP 500:")
+        print("\nATP 500:")
         for name, info in self.major_tournaments.items():
             if info['level'] == 'ATP500':
                 months = ', '.join([datetime(2024, m, 1).strftime('%B') for m in info['months']])
                 print(f"  • {name} ({info['surface']}, {months})")
         
-        print("\n🥉 ATP 250:")
+        print("\nATP 250:")
         for name, info in self.major_tournaments.items():
             if info['level'] == 'ATP250':
                 months = ', '.join([datetime(2024, m, 1).strftime('%B') for m in info['months']])
@@ -751,7 +751,7 @@ class TournamentScraper:
         atp500_count = sum(1 for info in self.major_tournaments.values() if info['level'] == 'ATP500')
         atp250_count = sum(1 for info in self.major_tournaments.values() if info['level'] == 'ATP250')
         
-        print(f"\n📊 TOTAL: {len(self.major_tournaments)} tournaments")
+        print(f"\nTOTAL: {len(self.major_tournaments)} tournaments")
         print(f"   • Grand Slams: {gs_count}")
         print(f"   • Masters 1000: {m1000_count}")
         print(f"   • ATP 500: {atp500_count}")
@@ -764,10 +764,10 @@ class TournamentPredictor:
         try:
             from predict_validated import ValidatedTennisPredictor
             self.predictor = ValidatedTennisPredictor()
-            print("✅ Using VALIDATED leak-free model (77.34% ROC-AUC)")
+            print("Using VALIDATED leak-free model (77.34% ROC-AUC)")
         except Exception as e:
-            print(f"❌ Error loading validated predictor: {e}")
-            print("💡 Make sure to run 'python train_leak_free_model.py' first to create the model")
+            print(f"Error loading validated predictor: {e}")
+            print("Make sure to run 'python train_leak_free_model.py' first to create the model")
             raise
         self.min_confidence_threshold = 0.55  # Skip matches with low confidence
     
@@ -776,9 +776,9 @@ class TournamentPredictor:
         
         if round_type == "first_round":
             matches = tournament_data['first_round_matches']
-            print(f"\n🎯 PREDICTING FIRST ROUND - {tournament_data['tournament']}")
+            print(f"\nPREDICTING FIRST ROUND - {tournament_data['tournament']}")
         else:
-            print(f"❌ Round type '{round_type}' not implemented yet")
+            print(f"Round type '{round_type}' not implemented yet")
             return None
         
         print("=" * 60)
@@ -810,7 +810,7 @@ class TournamentPredictor:
                 confidence = prediction['confidence']
                 
                 if confidence < self.min_confidence_threshold:
-                    print(f"  ⚠️  SKIPPED - Low confidence ({confidence*100:.1f}%) - insufficient historical data")
+                    print(f"   SKIPPED - Low confidence ({confidence*100:.1f}%) - insufficient historical data")
                     skipped_matches.append({
                         'match': f"{player1} vs {player2}",
                         'reason': f"Low confidence ({confidence*100:.1f}%)",
@@ -823,12 +823,12 @@ class TournamentPredictor:
                 prob_1 = prediction['probability_a_wins'] * 100
                 prob_2 = prediction['probability_b_wins'] * 100
                 
-                print(f"  🏆 Winner: {winner} ({confidence*100:.1f}% confidence)")
-                print(f"  📊 Odds: {player1} {prob_1:.1f}% | {player2} {prob_2:.1f}%")
+                print(f"  Winner: {winner} ({confidence*100:.1f}% confidence)")
+                print(f"  Odds: {player1} {prob_1:.1f}% | {player2} {prob_2:.1f}%")
                 
                 if prediction['key_factors']:
                     factors = ', '.join(prediction['key_factors'])
-                    print(f"  🔑 Key: {factors}")
+                    print(f"  Key: {factors}")
                 
                 predictions.append({
                     'match_number': i,
@@ -842,7 +842,7 @@ class TournamentPredictor:
                 })
                 
             except Exception as e:
-                print(f"  ❌ ERROR: {e}")
+                print(f"  ERROR: {e}")
                 skipped_matches.append({
                     'match': f"{player1} vs {player2}",
                     'reason': f"Prediction error: {str(e)}",
@@ -850,14 +850,14 @@ class TournamentPredictor:
                 })
         
         # Summary
-        print(f"\n📊 PREDICTION SUMMARY:")
+        print(f"\nPREDICTION SUMMARY:")
         print("=" * 30)
         print(f"Total Matches: {len(matches)}")
         print(f"Predictions Made: {len(predictions)}")
         print(f"Matches Skipped: {len(skipped_matches)}")
         
         if skipped_matches:
-            print(f"\n⚠️  SKIPPED MATCHES:")
+            print(f"\nSKIPPED MATCHES:")
             for skip in skipped_matches:
                 print(f"  • {skip['match']} - {skip['reason']}")
         
@@ -875,8 +875,8 @@ class TournamentPredictor:
     
     def simulate_full_tournament(self, tournament_data):
         """Simulate the full tournament bracket"""
-        print(f"\n🏆 FULL TOURNAMENT SIMULATION - {tournament_data['tournament']}")
-        print("⚠️  Full bracket simulation not implemented yet")
+        print(f"\nFULL TOURNAMENT SIMULATION - {tournament_data['tournament']}")
+        print("Full bracket simulation not implemented yet")
         print("Currently available: First round predictions only")
         
         # Future implementation would:
@@ -908,33 +908,33 @@ def main():
         tournament_name = args.tournament
     elif args.auto_next:
         tournament_name = predictor.scraper.get_next_major_tournament()
-        print(f"🎯 Next major tournament: {tournament_name}")
+        print(f"Next major tournament: {tournament_name}")
     else:
-        print("🎾 TOURNAMENT PREDICTOR")
+        print("TOURNAMENT PREDICTOR")
         print("=" * 30)
         predictor.scraper.list_supported_tournaments()
         
-        print("\n📋 SELECT TOURNAMENT:")
+        print("\nSELECT TOURNAMENT:")
         print("Enter the full tournament name from the list above")
         print("Examples: 'Australian Open', 'Indian Wells', 'French Open'")
         tournament_name = input("\nTournament: ").strip()
         
         # Validate tournament name
         if tournament_name not in predictor.scraper.major_tournaments:
-            print(f"❌ Tournament '{tournament_name}' not found in supported list")
+            print(f"Tournament '{tournament_name}' not found in supported list")
             print("Please use the exact name from the list above")
             return
     
     if not tournament_name:
-        print("❌ No tournament specified")
+        print("No tournament specified")
         return
     
     # Scrape tournament data
-    print(f"\n🔍 Fetching {tournament_name} data...")
+    print(f"\nFetching {tournament_name} data...")
     tournament_data = predictor.scraper.scrape_flashscore_draw(tournament_name)
     
     if not tournament_data:
-        print("❌ Failed to get tournament data")
+        print("Failed to get tournament data")
         return
     
     # Make predictions
@@ -951,7 +951,7 @@ def main():
         with open(filename, 'w') as f:
             json.dump(results, f, indent=4, default=str)
         
-        print(f"\n💾 Results saved to: {filename}")
+        print(f"\nResults saved to: {filename}")
 
 if __name__ == "__main__":
     main()

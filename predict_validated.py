@@ -22,14 +22,14 @@ warnings.filterwarnings('ignore')
 class ValidatedTennisPredictor:
     def __init__(self):
         """Initialize with validated leak-free model"""
-        print("🎾 Loading Validated Tennis Predictor (Leak-Free)")
+        print("Loading Validated Tennis Predictor (Leak-Free)")
         print("=" * 50)
         
         # Load validated model
         try:
             model_path = "models/leak_free_model.pkl"
             self.model = joblib.load(model_path)
-            print("✅ Loaded leak-free model")
+            print("Loaded leak-free model")
             
             # Load validation results
             with open("outputs/leak_free_results.json", 'r') as f:
@@ -38,14 +38,14 @@ class ValidatedTennisPredictor:
             with open("outputs/leak_free_validation_summary.json", 'r') as f:
                 self.validation_info = json.load(f)
             
-            print(f"✅ ROC-AUC: {self.model_info['model_performance']['val_auc']:.4f} (validated)")
-            print(f"✅ Features: {self.model_info['total_features']} (leak-free)")
-            print(f"✅ Validation Status: {self.validation_info['overall_status']}")
-            print(f"✅ Data Leakage: ELIMINATED")
-            print(f"✅ Multicollinearity: ADDRESSED")
+            print(f"ROC-AUC: {self.model_info['model_performance']['val_auc']:.4f} (validated)")
+            print(f"Features: {self.model_info['total_features']} (leak-free)")
+            print(f"Validation Status: {self.validation_info['overall_status']}")
+            print(f"Data Leakage: ELIMINATED")
+            print(f"Multicollinearity: ADDRESSED")
             
         except Exception as e:
-            print(f"❌ Error loading validated model: {e}")
+            print(f"Error loading validated model: {e}")
             raise
         
         # Expected features (leak-free set)
@@ -59,7 +59,7 @@ class ValidatedTennisPredictor:
         
     def load_historical_data(self):
         """Load historical data for ELO calculations"""
-        print("📊 Loading historical data for ELO calculations...")
+        print("Loading historical data for ELO calculations...")
         
         # Load recent years for current ELO ratings
         all_matches = []
@@ -78,9 +78,9 @@ class ValidatedTennisPredictor:
             self.historical_data['tourney_date'] = pd.to_datetime(
                 self.historical_data['tourney_date'], format='%Y%m%d', errors='coerce'
             )
-            print(f"✅ Loaded {len(self.historical_data)} historical matches from {years_loaded}")
+            print(f"Loaded {len(self.historical_data)} historical matches from {years_loaded}")
         else:
-            print("⚠️  No historical data found")
+            print("No historical data found")
             self.historical_data = pd.DataFrame()
         
         # Calculate current ELO ratings using temporal method
@@ -88,7 +88,7 @@ class ValidatedTennisPredictor:
         
     def calculate_temporal_elos(self):
         """Calculate ELO ratings with strict temporal ordering"""
-        print("🔢 Calculating temporal ELO ratings...")
+        print("Calculating temporal ELO ratings...")
         
         if self.historical_data.empty:
             self.elo_ratings = {}
@@ -142,7 +142,7 @@ class ValidatedTennisPredictor:
                 self.surface_elo[surface][winner_id] += k_factor * (1 - surf_expected_winner)
                 self.surface_elo[surface][loser_id] += k_factor * (0 - (1 - surf_expected_winner))
         
-        print(f"✅ Calculated temporal ELO for {len(self.elo_ratings)} players")
+        print(f"Calculated temporal ELO for {len(self.elo_ratings)} players")
         
     def get_player_info(self, player_name):
         """Get player information from historical data"""
@@ -185,7 +185,7 @@ class ValidatedTennisPredictor:
         elif player1_name is None or player2_name is None:
             raise ValueError("Must provide player names")
         
-        print(f"\n🎾 Validated Prediction: {player1_name} vs {player2_name}")
+        print(f"\nValidated Prediction: {player1_name} vs {player2_name}")
         print(f"   Surface: {surface} | Level: {tournament_level} | Best of: {best_of}")
         print(f"   Model: Leak-Free (77.34% ROC-AUC, Validated)")
         
@@ -195,7 +195,7 @@ class ValidatedTennisPredictor:
         
         if not p1_info or not p2_info:
             missing_player = player1_name if not p1_info else player2_name
-            print(f"⚠️  Warning: No historical data for {missing_player}")
+            print(f"Warning: No historical data for {missing_player}")
             
             # Create default info
             if not p1_info:
@@ -265,13 +265,13 @@ class ValidatedTennisPredictor:
                 confidence = (1 - win_probability) * 100
             
             # Display results
-            print(f"\n🏆 Validated Prediction Result:")
+            print(f"\nValidated Prediction Result:")
             print(f"   Winner: {winner}")
             print(f"   Confidence: {confidence:.1f}%")
             print(f"   Odds: {player1_name} {win_probability*100:.1f}% | {player2_name} {(1-win_probability)*100:.1f}%")
             
             # Show key factors
-            print(f"\n🔑 Key Factors (Leak-Free):")
+            print(f"\nKey Factors (Leak-Free):")
             if abs(features['elo_diff']) > 50:
                 print(f"   ELO Difference: {features['elo_diff']:.0f}")
             if abs(features['surface_elo_diff']) > 50:
@@ -283,11 +283,11 @@ class ValidatedTennisPredictor:
             if abs(features['height_diff']) > 5:
                 print(f"   Height Difference: {features['height_diff']:.0f} cm")
             
-            print(f"\n🛡️  Prediction Guarantees:")
-            print(f"   ✅ Zero data leakage")
-            print(f"   ✅ No multicollinearity")
-            print(f"   ✅ Temporally validated")
-            print(f"   ✅ Conservative features only")
+            print(f"\nPrediction Guarantees:")
+            print(f"   Zero data leakage")
+            print(f"   No multicollinearity")
+            print(f"   Temporally validated")
+            print(f"   Conservative features only")
             
             return {
                 'predicted_winner': winner,
@@ -309,16 +309,16 @@ class ValidatedTennisPredictor:
             }
             
         except Exception as e:
-            print(f"❌ Prediction error: {e}")
+            print(f"Prediction error: {e}")
             return None
 
 def main():
     """Interactive prediction interface"""
     predictor = ValidatedTennisPredictor()
     
-    print(f"\n🎯 VALIDATED TENNIS MATCH PREDICTOR")
+    print(f"\nVALIDATED TENNIS MATCH PREDICTOR")
     print("=" * 50)
-    print("🛡️  Leak-Free | Validated | Trustworthy Predictions")
+    print("Leak-Free | Validated | Trustworthy Predictions")
     print("Enter player names to predict match outcomes")
     print("Type 'quit' to exit")
     
@@ -345,10 +345,10 @@ def main():
             result = predictor.predict_match(player1, player2, surface, level, best_of)
             
         except KeyboardInterrupt:
-            print(f"\n👋 Goodbye!")
+            print(f"\nGoodbye!")
             break
         except Exception as e:
-            print(f"❌ Error: {e}")
+            print(f"Error: {e}")
 
 if __name__ == "__main__":
     main()

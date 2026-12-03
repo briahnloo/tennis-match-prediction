@@ -1,143 +1,55 @@
-# 🎾 Tennis Match Predictor - Production Version
+# tennis-match-prediction
 
-**Validated tennis match prediction with 77.34% ROC-AUC and zero data leakage**
+Predicts ATP singles match winners from pre-match information only. On 2022 to 2024 matches held out by date, a gradient-boosted model reaches 0.773 ROC-AUC and 69.8% accuracy. Ranking and Elo together get almost all of that: a two-feature logistic regression scores 0.770.
 
-## 🏆 Performance
+| Model (validation: later 30% of 2015-2024 matches) | ROC-AUC | Accuracy |
+|---|---|---|
+| Higher ranking wins | 0.693 | 63.7% |
+| Higher Elo wins | 0.703 | 63.8% |
+| Logistic regression, rank + Elo | 0.770 | 69.5% |
+| Logistic regression, all 9 features | 0.773 | 70.1% |
+| Gradient boosting, all 9 features | 0.773 | 69.8% |
 
-- **ROC-AUC**: 77.34% (validated, leak-free)
-- **Accuracy**: 69.77%
-- **Validation**: Passed comprehensive validation (5/5 checks)
-- **Features**: 9 leak-free tennis-specific features
-- **Data**: 2015-2024 ATP match data (27,672 matches)
-- **Status**: VALIDATED ✅ (no data leakage, no multicollinearity)
+The first three rows come from `baselines.py`, the last two from `outputs/leak_free_results.json`. The seven features beyond rank and Elo add 0.003 AUC, so most of the model's value is in combining two signals that each miss something: ranking reflects 52 weeks of points, Elo reacts to every result.
 
-## 🚀 Quick Start
+## Features
 
-```bash
-# 1. Install dependencies
+All nine are known before the match starts.
+
+| Feature | Definition |
+|---|---|
+| `elo_diff` | Overall Elo difference, from ratings updated match by match in date order (K = 32) |
+| `surface_elo_diff` | Elo difference on the match's surface |
+| `rank_diff` | Difference in log ATP ranking |
+| `age_diff`, `height_diff` | Player differences |
+| `is_clay`, `is_grass`, `is_grand_slam` | Surface and event indicators |
+| `is_lefty_vs_righty` | Left-hander against a right-hander |
+
+Each match appears twice, once from each player's side with the differences negated, so the label is balanced and the model can't learn that "player 1" is the winner.
+
+## Leakage checks
+
+An earlier version used ace and double-fault rates computed from match statistics that aren't known until the match is over. It scored 0.816 AUC; removing them, along with some collinear indicators, brought it to 0.773. This version computes Elo strictly from earlier matches and validates on later dates only: a 70/30 split in time, plus five-fold time-series cross-validation with a 1,000-row gap between train and test. The gap between cross-validation AUC (0.782) and validation AUC (0.773) is under 0.01.
+
+## Run it
+
+```
 pip install -r requirements.txt
-
-# 2. Use the validated model (ready to use)
-python predict_validated.py
-
-# Alternative: Train leak-free model from scratch
-python train_leak_free_model.py
+scripts/download_data.sh 2015 2024     # Jeff Sackmann's ATP match files into tennis_atp/data/raw/
+python train_leak_free_model.py        # writes models/leak_free_model.pkl and outputs/leak_free_*.json
+python baselines.py
+python predict_validated.py            # interactive: two players, surface, level
+python predict_tournament.py           # interactive: fetches a draw and predicts it round by round
 ```
 
-## 📊 Key Features
+## Limitations
 
-### Core Predictors (High Impact)
-- **Elo Difference** (30.13%) - Player skill differential
-- **Rank Difference** (24.19%) - Current ranking differential
+`is_lefty_vs_righty` is set to the same value on both rows of a match, so as built it carries no signal; its near-zero importance reflects that. The model has never been compared with betting odds, which are the real benchmark for match prediction. Validation covers 2022 to 2024 only, and there's no calibration check yet.
 
-### Surface Mastery (Breakthrough Features)
-- **Surface Transition Difficulty** (15.11%) - Clay↔Grass hardest
-- **Surface Familiarity** (5.08%) - Experience on specific surfaces
-- **Surface Elo Difference** (6.46%) - Surface specialization
+## Data
 
-### Form & Activity
-- **Recent Activity** (5.80%) - Match rhythm importance
-- **Weighted Recent Form** - Recent matches weighted higher
-- **Form Consistency** - Performance variance tracking
+Match data comes from Jeff Sackmann's [tennis_atp](https://github.com/JeffSackmann/tennis_atp) repository, licensed CC BY-NC-SA 4.0. It is downloaded by `scripts/download_data.sh` and not redistributed here.
 
-### Advanced Tennis Factors
-- Break point performance (clutch situations)
-- Enhanced serve statistics
-- Head-to-head with recency weighting
-- Ranking momentum tracking
-- Experience-weighted Elo confidence
+## How this was built
 
-## 📁 File Structure
-
-```
-Tennis Predictor/
-├── predict_tournament.py          # 🎯 MAIN SCRIPT - Predict tournaments
-├── tennis_predictor_final.py      # Train the model (run once)
-├── predict_matches.py             # Individual match predictions
-├── tournament_predictor.py        # Tournament framework
-├── update_data.py                 # Update tennis data
-├── tennis_atp/                    # ATP match data (2015-2024)
-├── models/
-│   ├── enhanced_robust_model.pkl  # Working model
-│   └── tennis_predictor_production.pkl  # Production model
-├── outputs/                       # Prediction results (JSON files)
-└── src/                          # Utility modules
-```
-
-## 🛡️ Overfitting Protection
-
-This model uses **strict validation protocols**:
-
-- **Temporal Cross-Validation**: Time-series splits prevent future leakage
-- **Multiple Model Validation**: XGBoost, GradientBoosting, LogisticRegression
-- **Conservative Regularization**: Strong L2 penalties
-- **Feature Auditing**: Only tennis-logical features included
-- **Negative CV-Test Gaps**: Test performance > CV performance (robustness)
-
-## 🎯 Benchmark Comparison
-
-| Model | ROC-AUC | Status |
-|-------|---------|--------|
-| Random | 50.0% | Baseline |
-| Ranking Only | 65.0% | Simple |
-| Basic Elo | 68.0% | Standard |
-| **Our Model** | **75.1%** | **Best-in-class** |
-| Suspicious | 78.0%+ | Likely overfitted |
-
-## 🔧 Technical Details
-
-### Models Used
-- **GradientBoosting** (Best: 75.11% ROC-AUC)
-- **XGBoost** (74.87% ROC-AUC) 
-- **LogisticRegression** (74.45% ROC-AUC)
-
-### Feature Engineering
-- **Surface transition tracking** - Clay/grass switches hurt performance
-- **Experience weighting** - More matches = more reliable Elo
-- **Momentum tracking** - Recent ranking trends matter
-- **Clutch performance** - Break points and pressure situations
-
-### Data Sources
-- **Jeff Sackmann's ATP Database**: Comprehensive match data
-- **2015-2024**: 9 years training, 2024 testing
-- **Match Statistics**: Serve stats, break points, physical attributes
-
-## 📈 Usage Examples
-
-### Predict Match Outcome
-```python
-import joblib
-import pandas as pd
-
-# Load model
-model_data = joblib.load('models/tennis_predictor_production.pkl')
-model = model_data['model']
-
-# Predict (features must match training format)
-prediction = model.predict_proba(features)[:, 1]
-```
-
-### Update Data
-```python
-# Update with latest ATP matches
-python update_data.py
-
-# Retrain model
-python tennis_predictor_final.py
-```
-
-## 🏅 Achievements
-
-✅ **75.11% ROC-AUC** - Excellent tennis prediction performance  
-✅ **Zero Overfitting** - All models passed strict validation  
-✅ **Production Ready** - Robust, validated, and deployable  
-✅ **Tennis-Specific** - Captures surface transitions, experience, momentum  
-✅ **Comprehensive** - 30 engineered features from 9 years of data  
-
-## 📜 License
-
-This project is for educational and research purposes. ATP data courtesy of Jeff Sackmann.
-
----
-
-*Built with rigorous validation to ensure real-world performance matches training metrics.*
+Parts of this code were written with AI coding assistants and reviewed by me.
